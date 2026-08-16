@@ -1,0 +1,24 @@
+name: Content or site problem
+description: Report an inaccurate explanation, broken example, or site issue.
+title: ""
+labels: [bug]
+body:
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter
+      description: Link to the affected page or name the chapter.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Explain what is inaccurate, confusing, or broken.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction
+      description: If possible, show the expected wording, output, or behavior.
