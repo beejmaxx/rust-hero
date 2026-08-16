@@ -1,10 +1,7 @@
 # Types
 
-<div class="chapter-meta"><span>Foundation</span><span>Values · inference · signatures</span><span>Draft</span></div>
-
-Every value in Rust has one concrete type. The compiler can often infer that
-type, but inference does not make the program dynamically typed. It means the
-compiler found the single type that satisfies every use of the value.
+Every Rust expression has one type known at compile time. The type determines
+the value's representation and which operations are valid.
 
 ```rust
 fn double(number: i32) -> i32 {
@@ -18,96 +15,297 @@ fn main() {
 }
 ```
 
-The annotation on `double` gives the compiler enough context to infer that
-both `score` and `result` are `i32`. The function signature is also a contract
-for a reader:
+The signature requires and returns `i32`. That context makes both local
+bindings `i32` too.
 
-```text
-double: i32 → i32
-```
+## Scalars
 
-It accepts one signed 32-bit integer and produces another. Passing text or a
-floating-point value violates that contract before the program can run.
+Scalar types hold one value:
 
-## Start with values
+| Kind | Types | Default |
+|---|---|---|
+| signed integers | `i8`, `i16`, `i32`, `i64`, `i128`, `isize` | `i32` |
+| unsigned integers | `u8`, `u16`, `u32`, `u64`, `u128`, `usize` | — |
+| floating point | `f32`, `f64` | `f64` |
+| Boolean | `bool` | — |
+| Unicode scalar | `char` | — |
 
-Rust's common built-in values include:
-
-```rust
-let count: u32 = 3;
-let temperature: f64 = 21.5;
-let enabled: bool = true;
-let initial: char = 'R';
-```
-
-The annotation after each binding name states its type explicitly. Usually you
-can omit an annotation when the initializer or later use makes the type clear:
+The number is the width in bits. Signed integers include negative values;
+unsigned integers do not. `isize` and `usize` match the target machine's
+pointer width. Collection lengths and indices use `usize`.
 
 ```rust
-let enabled = true;      // bool
-let greeting = "hello"; // &str
-```
-
-Annotations are most useful when they communicate intent or resolve a real
-ambiguity. Adding them everywhere can obscure the facts that matter.
-
-## Combine types
-
-Tuples group a fixed number of values that may have different types:
-
-```rust
-let user: (&str, u32, bool) = ("Ferris", 8, true);
-let (name, level, active) = user;
-```
-
-Arrays group a fixed number of values of the same type:
-
-```rust
-let scores: [i32; 3] = [10, 20, 30];
-```
-
-These type spellings already reveal useful constraints. `(&str, u32, bool)`
-has three positions with distinct meanings. `[i32; 3]` has exactly three
-elements, all `i32`. Later chapters replace positional tuples with structs when
-the fields deserve names and replace fixed arrays with vectors when the length
-must change.
-
-## A mismatch is information
-
-```rust,compile_fail
 fn main() {
-    let mut answer = 42;
-    answer = "forty-two";
+    let temperature: i32 = -4;
+    let port: u16 = 8080;
+    let index: usize = 3;
+    let ratio: f64 = 0.5;
+    let ready: bool = true;
+    let crab: char = '🦀';
+
+    println!("{temperature} {port} {index} {ratio} {ready} {crab}");
 }
 ```
 
-`mut` allows the value stored in `answer` to change. It does not allow the
-binding's type to change. Once `answer` is inferred as an integer, every later
-assignment must still produce that integer type.
+Literals may include separators, base prefixes, and type suffixes:
 
-When Rust reports mismatched types, read the diagnostic as two facts:
+```rust
+fn main() {
+    let million = 1_000_000;
+    let hex = 0xff;
+    let binary = 0b1010;
+    let byte = b'A';       // u8
+    let port = 8080_u16;
 
-```text
-expected: the type required by this position
-   found: the type the expression actually produced
+    println!("{million} {hex} {binary} {byte} {port}");
+}
 ```
 
-The useful debugging question is not merely “How do I silence this error?” It
-is “Which side expresses the contract I intended?” Sometimes the expression is
-wrong; sometimes the function signature is too restrictive.
+`f32` and `f64` approximate many decimal values. Use integer units such as
+cents, or a decimal library, when decimal arithmetic must be exact.
 
-## Types carry different kinds of promises
+Rust has no truthy or falsey values: an `if` condition must be `bool`.
 
-As the book progresses, type syntax will answer increasingly rich questions:
+A `char` is one Unicode scalar value, occupies four bytes, and uses single
+quotes. It is not one UTF-8 byte or necessarily one user-perceived character.
+Double quotes produce `&str` instead:
 
 ```text
-String       owns growable text
-&str         borrows a view of text
-Option<T>    contains either a T or no value
-Result<T, E> contains either a T or an error E
-Vec<T>       owns a growable sequence of T values
-&[T]         borrows a view of a sequence of T values
+'R'     char
+"Rust"  &str
 ```
 
-Rust code becomes much easier to read when these are treated as descriptions
-of program states rather than punctuation to memorize.
+## Tuples
+
+A tuple contains a fixed number of values, possibly of different types:
+
+```rust
+fn main() {
+    let user: (&str, u32, bool) = ("Ferris", 3, true);
+    let (name, level, active) = user;
+
+    println!("{name} {level} {active}");
+    println!("{}", user.0);
+}
+```
+
+Use tuples for small, temporary groupings. Use a struct when fields need names
+or the grouping represents a distinct concept.
+
+The empty tuple `()` is the unit type. A function with no written return type
+returns `()`:
+
+```rust
+fn log_ready() {
+    println!("ready");
+}
+
+fn main() {
+    let result: () = log_ready();
+    println!("{result:?}");
+}
+```
+
+## Inference
+
+Rust may infer types, but it still resolves one concrete type for every value
+before the program runs.
+
+```rust
+fn main() {
+    let enabled = true;       // bool
+    let count = 42;           // i32: integer fallback
+    let ratio = 0.5;          // f64: float fallback
+    let greeting = "hello";  // &str
+
+    println!("{enabled} {count} {ratio} {greeting}");
+}
+```
+
+### Context
+
+Uses of a value constrain its type, even when they appear later:
+
+```rust
+fn connect(port: u16) {
+    println!("connecting to {port}");
+}
+
+fn main() {
+    let port = 8080; // inferred as u16 from connect
+    connect(port);
+
+    let mut values = Vec::new();
+    values.push(10_u8); // values is now Vec<u8>
+    values.push(20);    // 20 is therefore u8
+}
+```
+
+An annotation can constrain a generic operation from the other side:
+
+```rust
+fn main() {
+    let empty: Vec<String> = Vec::new();
+    let parsed: Result<u32, _> = "42".parse();
+
+    println!("{empty:?} {parsed:?}");
+}
+```
+
+When no constraint selects another numeric type, integer literals fall back
+to `i32` and floating-point literals to `f64`.
+
+### Chains
+
+Inference can flow through an entire generic chain:
+
+```rust
+fn main() {
+    let numbers: Vec<i32> = "10 20 30"
+        .split_whitespace()
+        .map(str::parse)
+        .collect::<Result<_, _>>()
+        .unwrap();
+
+    println!("{numbers:?}");
+}
+```
+
+The required `Vec<i32>` determines that `parse` produces
+`Result<i32, ParseIntError>` and that `collect` combines successful `i32`
+values into a vector.
+
+```text
+Vec<i32> required
+    collect needs i32 items
+        parse must produce i32
+```
+
+### Annotations
+
+Write `: Type` after a binding or `::<Type>` after a generic name:
+
+```rust
+fn main() {
+    let port: u16 = "8080".parse().unwrap();
+    let same = "8080".parse::<u16>().unwrap();
+    let numbers: Vec<_> = [1_u8, 2, 3].into_iter().collect();
+
+    println!("{port} {same} {numbers:?}");
+}
+```
+
+`_` asks Rust to infer that position; it is not a runtime wildcard. Add an
+annotation when the type is ambiguous or when the choice communicates intent.
+
+```rust,compile_fail
+fn main() {
+    let values = Vec::new();
+    println!("{}", values.len());
+}
+```
+
+`len` works for every `Vec<T>`, so nothing determines `T`. Any one of these
+would resolve it:
+
+```rust
+fn main() {
+    let first: Vec<String> = Vec::new();
+    let second = Vec::<String>::new();
+
+    println!("{} {}", first.len(), second.len());
+}
+```
+
+### Boundaries
+
+Named function parameters and return types are explicit contracts. Rust does
+not infer them:
+
+```rust,compile_fail
+fn double(number) {
+    number * 2
+}
+```
+
+Closures can receive their expected types from context:
+
+```rust
+fn apply(operation: impl Fn(i32) -> i32, value: i32) -> i32 {
+    operation(value)
+}
+
+fn main() {
+    let result = apply(|number| number * 2, 21);
+    println!("{result}");
+}
+```
+
+Inference selects types; it does not insert arbitrary conversions between
+types that are already known.
+
+## Mutability
+
+`mut` allows reassignment but does not change the binding's type:
+
+```rust
+fn main() {
+    let mut answer = 41;
+    answer = 42;
+    println!("{answer}");
+}
+```
+
+Shadowing creates a new binding and may change the type:
+
+```rust
+fn main() {
+    let input = "42";
+    let input = input.parse::<i32>().unwrap();
+    println!("{input}");
+}
+```
+
+The Ownership chapter combines binding mutability with mutable references,
+where the access rules matter.
+
+## Conversions
+
+Rust does not silently convert between numeric types:
+
+```rust,compile_fail
+fn main() {
+    let small: u8 = 10;
+    let large: u32 = small;
+    println!("{large}");
+}
+```
+
+Use `From` or `Into` for infallible conversions and `TryFrom` when conversion
+may fail:
+
+```rust
+fn main() {
+    let small: u8 = 10;
+    let large = u32::from(small);
+    let checked = u8::try_from(300_u32);
+
+    println!("{large} {checked:?}");
+}
+```
+
+`as` performs numeric casts, some of which truncate or wrap. Prefer checked
+conversion when data loss would be a bug.
+
+## Errors
+
+A mismatch reports the type required by the surrounding contract and the type
+the expression produced:
+
+```text
+expected  required here
+found     produced here
+```
+
+Check both sides. The expression may be wrong, or the signature or annotation
+may be unnecessarily restrictive.

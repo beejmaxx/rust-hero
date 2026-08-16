@@ -1,8 +1,12 @@
 # Memory
 
-Ownership describes who is responsible for a value. Stack and heap describe
-where a program commonly stores the value's data. Pointers and references
-describe how code reaches data stored somewhere else.
+Rust values have concrete memory layouts. Fixed-size values can live directly
+in stack frames. Types such as `String` and `Vec<T>` instead store a fixed-size
+handle that points to a heap allocation able to grow at runtime.
+
+This layout explains why moving a `String` is cheap, why references have known
+sizes, and why some types require indirection. Stack and heap describe where
+data is stored; pointers and references describe how code reaches it.
 
 These ideas are related, but they are not interchangeable:
 

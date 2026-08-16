@@ -15,6 +15,17 @@ mdbook serve --open
 
 The server rebuilds the book whenever its source changes.
 
+## Read as PDF
+
+Chrome or Chromium can print mdBook's combined `print.html` page to PDF:
+
+```sh
+./scripts/build-pdf.sh
+```
+
+The generated book is written to `output/pdf/rust-hero.pdf`. Pass another path
+as the first argument to override it.
+
 ## Validate the book
 
 ```sh
@@ -31,6 +42,7 @@ the ignored `book/` directory.
 - [`book-src/`](book-src/) contains the chapters.
 - [`theme/guidebook.css`](theme/guidebook.css) contains the small visual layer
   added to mdBook.
+- [`scripts/build-pdf.sh`](scripts/build-pdf.sh) generates the printable book.
 - [`OUTLINE.md`](OUTLINE.md) records the curriculum and planned coverage.
 
 ## Contributing

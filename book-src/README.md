@@ -41,5 +41,3 @@ look at a Rust program and answer three questions:
 1. Who owns each value?
 2. What does each type or bound guarantee?
 3. Which states and operations does the API allow?
-
-[Learn how to use the chapters →](how-to-use-this-book.md)
