@@ -27,7 +27,7 @@ identity("hello") uses T = &str
 The two calls use the same function definition, but `T` is consistent within
 each call. If the input is an `i32`, the output is also an `i32`.
 
-## Type parameters express relationships
+## Type parameters
 
 The useful part of a generic signature is often the relationship between its
 positions:
@@ -78,7 +78,7 @@ fn main() {
 
 Here `T` is `&str` and `U` is `i32`.
 
-## Generic functions cannot do everything
+## Trait bounds
 
 The body of an unconstrained generic function knows almost nothing about `T`:
 
@@ -211,7 +211,7 @@ fn main() {
 The method consumes `Pair<T, U>` and returns `Pair<T, V>`, preserving the first
 field's type while changing the second.
 
-## Methods can target one concrete version
+## Specialized implementations
 
 Not every method must exist for every `T`:
 
@@ -270,7 +270,7 @@ fn main() {
 }
 ```
 
-## Type inference usually fills in the arguments
+## Type inference
 
 Rust often infers generic arguments from function inputs or expected output:
 
@@ -298,7 +298,7 @@ Prefer inference when the surrounding code already makes the type clear. Use
 an annotation or turbofish when Rust needs help or when the type is useful to a
 reader.
 
-## Const generics parameterize values
+## Const generics
 
 Const generics use a compile-time value instead of a type. This function accepts
 a reference to an array of any length:
@@ -321,7 +321,7 @@ types.
 Const generics are useful for fixed-size arrays and data structures whose size
 is part of their contract.
 
-## Generics have no inherent runtime type lookup
+## Monomorphization
 
 Rust normally compiles generic code through **monomorphization**. The compiler
 generates concrete code for the versions the program uses, such as

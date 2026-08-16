@@ -22,6 +22,95 @@
   display: none;
 }
 
+.chapter a[href$="index.html"]::after,
+.chapter a[href$="00-types.html"]::after,
+.chapter a[href$="00-derive-macros-printing.html"]::after,
+.chapter a[href$="00-functions.html"]::after,
+.chapter a[href$="00-flow.html"]::after,
+.chapter a[href$="00-constants.html"]::after,
+.chapter a[href$="01-ownership-moves-borrowing.html"]::after,
+.chapter a[href$="01-stack-heap-pointers-references.html"]::after,
+.chapter a[href$="02-string-and-str.html"]::after,
+.chapter a[href$="03-arrays.html"]::after,
+.chapter a[href$="03-vec-and-slices.html"]::after,
+.chapter a[href$="03-collections.html"]::after,
+.chapter a[href$="04-structs.html"]::after,
+.chapter a[href$="04-enums.html"]::after,
+.chapter a[href$="04-patterns.html"]::after,
+.chapter a[href$="06-generics.html"]::after,
+.chapter a[href$="05-option-result.html"]::after,
+.chapter a[href$="06-traits-generics-bounds.html"]::after,
+.chapter a[href$="06-methods.html"]::after,
+.chapter a[href$="06-box.html"]::after,
+.chapter a[href$="07-modules.html"]::after,
+.chapter a[href$="07-cargo.html"]::after,
+.chapter a[href$="07-macros.html"]::after,
+.chapter a[href$="07-closures.html"]::after,
+.chapter a[href$="07-iterators-closures.html"]::after,
+.chapter a[href$="08-basic-lifetimes.html"]::after,
+.chapter a[href$="09-box-arc-mutex.html"]::after,
+.chapter a[href$="09-tracing.html"]::after,
+.chapter a[href$="09-io.html"]::after,
+.chapter a[href$="09-docs.html"]::after,
+.chapter a[href$="10-send-and-sync.html"]::after,
+.chapter a[href$="11-threads-and-channels.html"]::after,
+.chapter a[href$="11-parallelism.html"]::after,
+.chapter a[href$="12-async-and-await.html"]::after,
+.chapter a[href$="13-ownership-api-design.html"]::after,
+.chapter a[href$="14-errors-and-invariants.html"]::after,
+.chapter a[href$="15-unit-testing.html"]::after,
+.chapter a[href$="16-putting-it-together.html"]::after,
+.chapter a[href$="advanced-recognition-map.html"]::after {
+  content: "";
+  display: inline-block;
+  height: 3px;
+  margin-inline-start: 0.45em;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.28;
+  vertical-align: middle;
+}
+
+.chapter a[href$="index.html"]::after { width: 4.5px; }
+.chapter a[href$="00-types.html"]::after { width: 31.1px; }
+.chapter a[href$="00-derive-macros-printing.html"]::after { width: 27.3px; }
+.chapter a[href$="00-functions.html"]::after { width: 31.1px; }
+.chapter a[href$="00-flow.html"]::after { width: 26.5px; }
+.chapter a[href$="00-constants.html"]::after { width: 13.9px; }
+.chapter a[href$="01-ownership-moves-borrowing.html"]::after { width: 32.6px; }
+.chapter a[href$="01-stack-heap-pointers-references.html"]::after { width: 29.9px; }
+.chapter a[href$="02-string-and-str.html"]::after { width: 50.2px; }
+.chapter a[href$="03-arrays.html"]::after { width: 30.3px; }
+.chapter a[href$="03-vec-and-slices.html"]::after { width: 40.5px; }
+.chapter a[href$="03-collections.html"]::after { width: 30.7px; }
+.chapter a[href$="04-structs.html"]::after { width: 35.5px; }
+.chapter a[href$="04-enums.html"]::after { width: 50.9px; }
+.chapter a[href$="04-patterns.html"]::after { width: 44.6px; }
+.chapter a[href$="06-generics.html"]::after { width: 33.6px; }
+.chapter a[href$="05-option-result.html"]::after { width: 49.2px; }
+.chapter a[href$="06-traits-generics-bounds.html"]::after { width: 48.6px; }
+.chapter a[href$="06-methods.html"]::after { width: 41.3px; }
+.chapter a[href$="06-box.html"]::after { width: 29.8px; }
+.chapter a[href$="07-modules.html"]::after { width: 54.3px; }
+.chapter a[href$="07-cargo.html"]::after { width: 19.1px; }
+.chapter a[href$="07-macros.html"]::after { width: 22.8px; }
+.chapter a[href$="07-closures.html"]::after { width: 37.7px; }
+.chapter a[href$="07-iterators-closures.html"]::after { width: 56.1px; }
+.chapter a[href$="08-basic-lifetimes.html"]::after { width: 39.7px; }
+.chapter a[href$="09-box-arc-mutex.html"]::after { width: 36.9px; }
+.chapter a[href$="09-tracing.html"]::after { width: 29.7px; }
+.chapter a[href$="09-io.html"]::after { width: 20.5px; }
+.chapter a[href$="09-docs.html"]::after { width: 16.3px; }
+.chapter a[href$="10-send-and-sync.html"]::after { width: 18.2px; }
+.chapter a[href$="11-threads-and-channels.html"]::after { width: 27.7px; }
+.chapter a[href$="11-parallelism.html"]::after { width: 21.6px; }
+.chapter a[href$="12-async-and-await.html"]::after { width: 44.8px; }
+.chapter a[href$="13-ownership-api-design.html"]::after { width: 27.2px; }
+.chapter a[href$="14-errors-and-invariants.html"]::after { width: 24.9px; }
+.chapter a[href$="15-unit-testing.html"]::after { width: 22.9px; }
+.chapter a[href$="16-putting-it-together.html"]::after { width: 22.1px; }
+.chapter a[href$="advanced-recognition-map.html"]::after { width: 15.6px; }
+
 .chapter-meta span:not(:last-child) {
   padding-inline-end: 1.25em;
   border-inline-end: 1px solid var(--table-border-color);
@@ -29,6 +118,127 @@
 
 .content main {
   text-wrap: pretty;
+}
+
+@media print {
+  @page {
+    margin: 16mm 15mm 18mm;
+  }
+
+  pre,
+  table,
+  .type-flow,
+  .ownership-flow,
+  .ledger-wrap {
+    break-inside: avoid;
+  }
+
+  .type-flow {
+    gap: 0.25rem;
+    overflow: visible;
+  }
+
+  .type-flow .flow-step {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .type-flow .flow-arrow {
+    flex: 0 0 auto;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
+
+/* Compact visual units for type and ownership transitions. */
+.type-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0.55rem;
+  margin-block: 1.4rem 2rem;
+  overflow-x: auto;
+}
+
+.flow-step {
+  display: flex;
+  min-width: 9rem;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--table-border-color);
+  border-radius: 6px;
+  background: var(--table-alternate-bg);
+}
+
+.flow-step code {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.flow-step span {
+  color: var(--icons);
+  font-size: 0.78em;
+}
+
+.flow-arrow {
+  align-self: center;
+  flex: 0 0 auto;
+  color: var(--icons);
+  font-family: var(--mono-font);
+  font-size: 0.8em;
+}
+
+.type-flow-vertical {
+  max-width: 44rem;
+  flex-direction: column;
+}
+
+.type-flow-vertical .flow-arrow {
+  align-self: flex-start;
+  margin-inline-start: 1rem;
+}
+
+.ownership-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1.4rem 2rem;
+}
+
+.ownership-flow > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem;
+  border-block-start: 3px solid #7ac7e3;
+  background: var(--table-alternate-bg);
+}
+
+.ownership-flow span {
+  color: var(--icons);
+  font-size: 0.8em;
+}
+
+.ledger-wrap {
+  overflow-x: auto;
+}
+
+.type-ledger {
+  min-width: 44rem;
+  font-size: 0.88em;
+}
+
+@media (max-width: 700px) {
+  .ownership-flow {
+    grid-template-columns: 1fr;
+  }
 }
 
 .content pre,

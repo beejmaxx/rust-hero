@@ -1,66 +1,97 @@
-# Macros
+# Printing
 
-Rust macros generate code. You can recognize many of them by the `!` after
-their name:
+`println!` writes formatted text followed by a newline:
 
-```rust,no_run
-println!("hello");
-vec![1, 2, 3];
-panic!("something went wrong");
+```rust
+fn main() {
+    println!("hello");
+}
 ```
 
-A macro can accept syntax that an ordinary function cannot. For example,
-`println!` accepts a format string followed by any number of values. The macro
-checks the formatting arguments and expands into the code needed to print them.
+The `!` indicates that `println!` is a macro. You do not need to understand
+macro implementation to use it. The later Macros chapter explains the
+difference between macros and functions.
 
-This chapter uses macros without examining how to write them.
+## Values
 
-## `println!` prints formatted output
-
-`println!` writes a line to standard output:
+Place `{}` in the format string and provide the value afterward:
 
 ```rust
 fn main() {
     let name = "Ferris";
     let level = 3;
 
-    println!("Hello, {name}");
-    println!("level: {level}");
+    println!("name: {}", name);
+    println!("level: {}", level);
+}
+```
+
+Local variables can be captured by name:
+
+```rust
+fn main() {
+    let name = "Ferris";
+    let level = 3;
+
+    println!("{name} is level {level}");
+}
+```
+
+Expressions supplied after the format string are evaluated normally:
+
+```rust
+fn main() {
+    let level = 3;
     println!("next level: {}", level + 1);
 }
 ```
 
-The output is:
+## `Display`
 
-```text
-Hello, Ferris
-level: 3
-next level: 4
-```
-
-Named variables can appear directly inside braces. An empty `{}` uses the next
-argument after the format string.
-
-The value must implement the formatting trait requested by the placeholder:
+`{}` uses the `Display` trait. `Display` is intended for readable,
+user-facing output:
 
 ```rust
-# let value = 42;
-println!("{}", value);  // Display
-println!("{:?}", value); // Debug
-println!("{value:#?}");  // pretty-printed Debug
+fn main() {
+    let name = "Ferris";
+    let score = 42;
+    let active = true;
+
+    println!("{name} {score} {active}");
+}
 ```
 
-`Display` is intended for user-facing output. `Debug` is intended for
-developers and diagnostics. Many standard types implement both, but your own
-types do not receive either implementation automatically.
+Many standard types implement `Display`. Collections and most custom types do
+not implement it automatically because Rust cannot choose one user-facing
+representation for them.
 
-## `#[derive(...)]` generates trait implementations
+## `Debug`
 
-The `derive` attribute asks Rust to generate implementations of selected traits
-for a struct or enum:
+`{:?}` uses the `Debug` trait and is intended for development:
 
 ```rust
-#[derive(Debug, Clone, PartialEq)]
+fn main() {
+    let scores = [10, 20, 30];
+    let name = Some("Ferris");
+
+    println!("{scores:?}");
+    println!("{name:?}");
+}
+```
+
+Use `{:#?}` for multi-line pretty printing:
+
+```rust
+fn main() {
+    let matrix = [[1, 2], [3, 4]];
+    println!("{matrix:#?}");
+}
+```
+
+Custom structs and enums can derive `Debug`:
+
+```rust
+#[derive(Debug)]
 struct User {
     name: String,
     level: u32,
@@ -72,32 +103,116 @@ fn main() {
         level: 3,
     };
 
-    let copy = user.clone();
-
     println!("{user:?}");
-    println!("same value: {}", user == copy);
 }
 ```
 
-Each name inside `derive` adds a capability:
+The later Macros chapter explains `derive`. For now, read the attribute as
+“generate the standard `Debug` implementation for this type.”
 
-- `Debug` enables diagnostic formatting with `{:?}`.
-- `Clone` enables an explicit `.clone()`.
-- `Copy` allows implicit bitwise copying instead of moves.
-- `PartialEq` enables `==` and `!=`.
-- `Eq` states that equality is fully reflexive.
-- `Default` provides a default value when every field supports it.
+## Positions and names
 
-Deriving a trait works only when all relevant fields implement that trait. A
-struct containing a field that is not `Clone`, for example, cannot derive
-`Clone`.
+Arguments can be selected by position:
 
-`derive` is a macro even though it does not use trailing `!` syntax. It is
-invoked through an attribute placed above the item it affects.
+```rust
+fn main() {
+    println!("{0} + {0} = {1}", 2, 4);
+}
+```
 
-## `dbg!` shows an expression and its value
+They can also be named inside the call:
 
-`dbg!` is a quick way to inspect a value while developing:
+```rust
+fn main() {
+    println!(
+        "{name} scored {score}",
+        name = "Ferris",
+        score = 42,
+    );
+}
+```
+
+Captured local names are usually simpler. Explicit names are useful when an
+expression does not already have a clear binding.
+
+## Width and alignment
+
+Formatting syntax can control width and alignment:
+
+```rust
+fn main() {
+    println!("|{:>8}|", "right");
+    println!("|{:<8}|", "left");
+    println!("|{:^8}|", "center");
+    println!("|{:0>4}|", 7);
+}
+```
+
+The output is:
+
+```text
+|   right|
+|left    |
+| center |
+|0007|
+```
+
+## Numbers
+
+Common numeric formats include:
+
+```rust
+fn main() {
+    let number = 255;
+    let ratio = 1.0 / 3.0;
+
+    println!("binary: {number:b}");
+    println!("hex: {number:x}");
+    println!("HEX: {number:X}");
+    println!("two decimals: {ratio:.2}");
+}
+```
+
+Formatting changes the output, not the stored value.
+
+## `print!`, `eprintln!`, and `format!`
+
+`print!` does not append a newline:
+
+```rust
+fn main() {
+    print!("hello ");
+    print!("world\n");
+}
+```
+
+`eprintln!` writes to standard error:
+
+```rust
+fn main() {
+    eprintln!("warning: missing configuration");
+}
+```
+
+`format!` returns a `String` instead of printing:
+
+```rust
+fn label(name: &str, level: u32) -> String {
+    format!("{name} · level {level}")
+}
+
+fn main() {
+    let text = label("Ferris", 3);
+    println!("{text}");
+}
+```
+
+Use `println!` for program output, `eprintln!` for diagnostics, and `format!`
+when formatted text must be stored or returned.
+
+## `dbg!`
+
+`dbg!` prints an expression, its value, and its source location:
 
 ```rust
 fn main() {
@@ -109,32 +224,40 @@ fn main() {
 }
 ```
 
-The exact location depends on the source file, but the diagnostic resembles:
+The exact file and line vary, but the diagnostic resembles:
 
 ```text
 [src/main.rs:4:16] width * height = 24
 area: 24
 ```
 
-`dbg!` differs from `println!` in several useful ways:
-
-- it prints the source expression, file, and line number;
-- it uses `Debug` formatting;
-- it writes to standard error rather than standard output;
-- it returns the value it receives.
-
-Because it returns the value, `dbg!` can wrap an expression without otherwise
-changing the surrounding code:
+`dbg!` uses `Debug` formatting and writes to standard error. It returns the
+value it receives, so it can wrap an expression without replacing it:
 
 ```rust
-# let subtotal = 20;
-# let tax = 2;
-let total = dbg!(subtotal + tax);
+fn main() {
+    let subtotal = 20;
+    let tax = 2;
+    let total = dbg!(subtotal + tax);
+
+    println!("{total}");
+}
 ```
 
-## `dbg!` takes ownership unless you borrow
+## `dbg!` follows ownership rules
 
-Macros still follow ordinary ownership rules:
+Passing an owned value moves it through the macro expression:
+
+```rust,compile_fail
+fn main() {
+    let name = String::from("Ferris");
+
+    dbg!(name);
+    println!("{name}");
+}
+```
+
+Borrow the value when it must remain usable:
 
 ```rust
 fn main() {
@@ -145,20 +268,6 @@ fn main() {
 }
 ```
 
-Passing `&name` lets `dbg!` inspect a reference. Passing `name` directly would
-move the `String` into the macro's expression, so the binding could not be used
-afterward.
-
-This is not special behavior built into `dbg!`. It follows from the same move
-and borrowing rules as ordinary Rust code.
-
-## When to use each tool
-
-Use `println!` when output is part of the program's behavior or when you want
-controlled formatting. Use `dbg!` for quick, temporary inspection during
-development. Use `#[derive(...)]` to generate standard trait behavior instead
-of writing repetitive implementations by hand.
-
-In larger applications, structured logging usually replaces temporary
-`println!` and `dbg!` calls. These two macros remain ideal for small programs
-and quick experiments.
+`dbg!` is best for temporary inspection. Remove it when the diagnostic is no
+longer useful; use structured logging when diagnostics are part of a larger
+application.

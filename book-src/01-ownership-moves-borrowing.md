@@ -155,10 +155,10 @@ The next chapter will improve `&String` parameters to `&str`, which accepts a
 wider range of string data. For now, the important distinction is between the
 owned value and a reference to it.
 
-## Mutate through `&mut T`
+## Mutability
 
-The owner must first allow mutation with `mut`. A mutable reference, written
-`&mut T`, then grants temporary read and write access:
+Bindings are immutable unless declared with `mut`. A mutable reference,
+written `&mut T`, grants temporary read and write access to a mutable binding:
 
 ```rust
 fn add_mark(text: &mut String) {

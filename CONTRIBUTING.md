@@ -3,6 +3,8 @@
 Contributions that make Rust Hero clearer, faster to read, or more accurate are
 welcome.
 
+New and revised chapters should follow [the chapter guidelines](AUTHORING.md).
+
 ## Set up the book
 
 Install Rust and [mdBook](https://rust-lang.github.io/mdBook/), then clone the
